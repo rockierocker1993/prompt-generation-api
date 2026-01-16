@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
     container_name: prompt-generation-api-app
     ports:
-      - "8089:8089"
+      - "8002:8089"
     restart: unless-stopped
     env_file:
       - ./.env
