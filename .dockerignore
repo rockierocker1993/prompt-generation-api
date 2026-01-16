@@ -4,7 +4,6 @@
 README.md
 docs/
 *.md
-.env
 .vscode
 .idea
 *.swp

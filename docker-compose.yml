@@ -1,54 +1,12 @@
-version: '3.8'
-
 services:
-  # PostgreSQL Database
-  postgres:
-    image: postgres:15-alpine
-    container_name: prompt-api-postgres
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres123
-      POSTGRES_DB: prompt_api
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - prompt-network
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   # Application
   app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: prompt-api-app
-    environment:
-      PORT: 8080
-      GIN_MODE: release
-      DB_DRIVER: postgres
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_USER: postgres
-      DB_PASSWORD: postgres123
-      DB_NAME: prompt_api
-      DB_SSLMODE: disable
+    container_name: prompt-generation-api-app
     ports:
-      - "8080:8080"
-    depends_on:
-      postgres:
-        condition: service_healthy
-    networks:
-      - prompt-network
+      - "8089:8089"
     restart: unless-stopped
-
-networks:
-  prompt-network:
-    driver: bridge
-
-volumes:
-  postgres_data:
+    env_file:
+      - ./.env

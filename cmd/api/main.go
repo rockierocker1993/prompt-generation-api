@@ -40,20 +40,23 @@ func main() {
 
 	// Initialize services
 	promptService := services.NewPromptService(repos.Prompt)
-	versionService := services.NewPromptVersionService(repos.PromptVersion)
-	blockService := services.NewPromptBlockService(repos.PromptBlock)
-	tagService := services.NewPromptTagService(repos.PromptTag)
-	constraintService := services.NewPromptConstraintService(repos.PromptConstraint)
-	settingService := services.NewGeneralSettingService(repos.GeneralSetting)
-	outputService := services.NewPromptOutputService(repos.PromptOutput)
-	evaluationService := services.NewPromptEvaluationService(repos.PromptEvaluation)
+	promptVersionService := services.NewPromptVersionService(repos.PromptVersion)
+	promptBlockService := services.NewPromptBlockService(repos.PromptBlock)
+	promptTagService := services.NewPromptTagService(repos.PromptTag)
+	promptConstraintService := services.NewPromptConstraintService(repos.PromptConstraint)
+	generalSettingService := services.NewGeneralSettingService(repos.GeneralSetting)
+	promptOutputService := services.NewPromptOutputService(repos.PromptOutput)
+	promptEvaluationService := services.NewPromptEvaluationService(repos.PromptEvaluation)
 
 	// Initialize handlers
 	promptHandler := handlers.NewPromptHandler(promptService)
-	versionHandler := handlers.NewPromptVersionHandler(versionService)
-	blockHandler := handlers.NewPromptBlockHandler(blockService)
-	crudHandler := handlers.NewCRUDHandler(tagService, constraintService, settingService, outputService, evaluationService)
-	oldHandlers := handlers.NewOldHandlers()
+	promptVersionHandler := handlers.NewPromptVersionHandler(promptVersionService)
+	promptBlockHandler := handlers.NewPromptBlockHandler(promptBlockService)
+	generalSettingHandler := handlers.NewGeneralSettingHandler(generalSettingService)
+	promptConstraintHandler := handlers.NewPromptConstraintHandler(promptConstraintService)
+	promptTagHandler := handlers.NewPromptTagHandler(promptTagService)
+	promptOutputHandler := handlers.NewPromptOutputHandler(promptOutputService)
+	promptEvaluationHandler := handlers.NewPromptEvaluationHandler(promptEvaluationService)
 
 	// Set Gin mode
 	gin.SetMode(cfg.Server.GinMode)
@@ -62,7 +65,7 @@ func main() {
 	r := gin.Default()
 
 	// Setup routes
-	routes.SetupRoutes(r, promptHandler, versionHandler, blockHandler, crudHandler, oldHandlers)
+	routes.SetupRoutes(r, generalSettingHandler, promptBlockHandler, promptConstraintHandler, promptEvaluationHandler, promptHandler, promptOutputHandler, promptTagHandler, promptVersionHandler)
 
 	// Run server
 	log.Printf("Server starting on port %s", cfg.Server.Port)

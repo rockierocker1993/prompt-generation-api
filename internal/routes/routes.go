@@ -8,20 +8,18 @@ import (
 
 func SetupRoutes(
 	r *gin.Engine,
+	generalSettingHandler *handlers.GeneralSettingHandler,
+	promptBlockHandler *handlers.PromptBlockHandler,
+	promptConstraintHandler *handlers.PromptConstraintHandler,
+	promptEvaluationHandler *handlers.PromptEvaluationHandler,
 	promptHandler *handlers.PromptHandler,
-	versionHandler *handlers.PromptVersionHandler,
-	blockHandler *handlers.PromptBlockHandler,
-	crudHandler *handlers.CRUDHandler,
-	oldHandlers *handlers.OldHandlers,
+	promptOutputHandler *handlers.PromptOutputHandler,
+	promptTagHandler *handlers.PromptTagHandler,
+	promptVersionHandler *handlers.PromptVersionHandler,
 ) {
 	// API v1 group
 	v1 := r.Group("/api/v1")
 	{
-		// Health and home routes
-		v1.GET("/health", oldHandlers.HealthHandler)
-		v1.GET("/", oldHandlers.HomeHandler)
-		v1.POST("/generate-prompt", oldHandlers.GeneratePromptHandler)
-
 		// Prompts
 		prompts := v1.Group("/prompts")
 		{
@@ -37,76 +35,76 @@ func SetupRoutes(
 		// Prompt Versions
 		versions := v1.Group("/versions")
 		{
-			versions.POST("", versionHandler.Create)
-			versions.GET("", versionHandler.GetAll)
-			versions.GET("/:id", versionHandler.GetByID)
-			versions.PUT("/:id", versionHandler.Update)
-			versions.DELETE("/:id", versionHandler.Delete)
-			versions.GET("/prompt/:promptId", versionHandler.GetByPromptID)
-			versions.PUT("/prompt/:promptId/active/:versionId", versionHandler.SetActive)
+			versions.POST("", promptVersionHandler.Create)
+			versions.GET("", promptVersionHandler.GetAll)
+			versions.GET("/:id", promptVersionHandler.GetByID)
+			versions.PUT("/:id", promptVersionHandler.Update)
+			versions.DELETE("/:id", promptVersionHandler.Delete)
+			versions.GET("/prompt/:promptId", promptVersionHandler.GetByPromptID)
+			versions.PUT("/prompt/:promptId/active/:versionId", promptVersionHandler.SetActive)
 		}
 
 		// Prompt Blocks
 		blocks := v1.Group("/blocks")
 		{
-			blocks.POST("", blockHandler.Create)
-			blocks.GET("", blockHandler.GetAll)
-			blocks.GET("/:id", blockHandler.GetByID)
-			blocks.PUT("/:id", blockHandler.Update)
-			blocks.DELETE("/:id", blockHandler.Delete)
-			blocks.GET("/version/:versionId", blockHandler.GetByVersionID)
-			blocks.PUT("/version/:versionId/reorder", blockHandler.Reorder)
+			blocks.POST("", promptBlockHandler.Create)
+			blocks.GET("", promptBlockHandler.GetAll)
+			blocks.GET("/:id", promptBlockHandler.GetByID)
+			blocks.PUT("/:id", promptBlockHandler.Update)
+			blocks.DELETE("/:id", promptBlockHandler.Delete)
+			blocks.GET("/version/:versionId", promptBlockHandler.GetByVersionID)
+			blocks.PUT("/version/:versionId/reorder", promptBlockHandler.Reorder)
 		}
 
 		// Prompt Tags
 		tags := v1.Group("/tags")
 		{
-			tags.POST("", crudHandler.CreateTag)
-			tags.GET("", crudHandler.GetAllTags)
-			tags.GET("/:id", crudHandler.GetTagByID)
-			tags.PUT("/:id", crudHandler.UpdateTag)
-			tags.DELETE("/:id", crudHandler.DeleteTag)
+			tags.POST("", promptTagHandler.CreateTag)
+			tags.GET("", promptTagHandler.GetAllTags)
+			tags.GET("/:id", promptTagHandler.GetTagByID)
+			tags.PUT("/:id", promptTagHandler.UpdateTag)
+			tags.DELETE("/:id", promptTagHandler.DeleteTag)
 		}
 
 		// Prompt Constraints
 		constraints := v1.Group("/constraints")
 		{
-			constraints.POST("", crudHandler.CreateConstraint)
-			constraints.GET("", crudHandler.GetAllConstraints)
-			constraints.GET("/:id", crudHandler.GetConstraintByID)
-			constraints.PUT("/:id", crudHandler.UpdateConstraint)
-			constraints.DELETE("/:id", crudHandler.DeleteConstraint)
+			constraints.POST("", promptConstraintHandler.CreateConstraint)
+			constraints.GET("", promptConstraintHandler.GetAllConstraints)
+			constraints.GET("/:id", promptConstraintHandler.GetConstraintByID)
+			constraints.PUT("/:id", promptConstraintHandler.UpdateConstraint)
+			constraints.DELETE("/:id", promptConstraintHandler.DeleteConstraint)
 		}
 
 		// General Settings
 		settings := v1.Group("/settings")
 		{
-			settings.POST("", crudHandler.CreateSetting)
-			settings.GET("", crudHandler.GetAllSettings)
-			settings.GET("/:id", crudHandler.GetSettingByID)
-			settings.PUT("/:id", crudHandler.UpdateSetting)
-			settings.DELETE("/:id", crudHandler.DeleteSetting)
+			settings.POST("", generalSettingHandler.CreateSetting)
+			settings.GET("", generalSettingHandler.GetAllSettings)
+			settings.GET("/:id", generalSettingHandler.GetSettingByID)
+			settings.PUT("/:id", generalSettingHandler.UpdateSetting)
+			settings.DELETE("/:id", generalSettingHandler.DeleteSetting)
 		}
 
 		// Prompt Outputs
 		outputs := v1.Group("/outputs")
 		{
-			outputs.POST("", crudHandler.CreateOutput)
-			outputs.GET("", crudHandler.GetAllOutputs)
-			outputs.GET("/:id", crudHandler.GetOutputByID)
-			outputs.PUT("/:id", crudHandler.UpdateOutput)
-			outputs.DELETE("/:id", crudHandler.DeleteOutput)
+			outputs.POST("", promptOutputHandler.CreateOutput)
+			outputs.GET("", promptOutputHandler.GetAllOutputs)
+			outputs.GET("/:id", promptOutputHandler.GetOutputByID)
+			outputs.PUT("/:id", promptOutputHandler.UpdateOutput)
+			outputs.DELETE("/:id", promptOutputHandler.DeleteOutput)
 		}
 
 		// Prompt Evaluations
 		evaluations := v1.Group("/evaluations")
 		{
-			evaluations.POST("", crudHandler.CreateEvaluation)
-			evaluations.GET("", crudHandler.GetAllEvaluations)
-			evaluations.GET("/:id", crudHandler.GetEvaluationByID)
-			evaluations.PUT("/:id", crudHandler.UpdateEvaluation)
-			evaluations.DELETE("/:id", crudHandler.DeleteEvaluation)
-			evaluations.GET("/output/:outputId/scores", crudHandler.GetEvaluationScores)
+			evaluations.POST("", promptEvaluationHandler.CreateEvaluation)
+			evaluations.GET("", promptEvaluationHandler.GetAllEvaluations)
+			evaluations.GET("/:id", promptEvaluationHandler.GetEvaluationByID)
+			evaluations.PUT("/:id", promptEvaluationHandler.UpdateEvaluation)
+			evaluations.DELETE("/:id", promptEvaluationHandler.DeleteEvaluation)
+			evaluations.GET("/output/:outputId/scores", promptEvaluationHandler.GetEvaluationScores)
 		}
 	}
 }
