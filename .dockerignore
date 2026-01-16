@@ -1,0 +1,17 @@
+# .dockerignore
+.git
+.gitignore
+README.md
+docs/
+*.md
+.env
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.test
+*.out
+data/

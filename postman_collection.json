@@ -1,0 +1,734 @@
+{
+	"info": {
+		"name": "Prompt Generation API",
+		"description": "Complete CRUD API for Prompt Generation System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12345"
+	},
+	"item": [
+		{
+			"name": "Health & System",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/health",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "health"]
+						}
+					}
+				},
+				{
+					"name": "Home",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", ""]
+						}
+					}
+				},
+				{
+					"name": "Generate Prompt (Legacy)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"topic\": \"Machine Learning\",\n  \"context\": \"Tutorial for beginners\",\n  \"style\": \"Professional\",\n  \"keywords\": [\"python\", \"neural networks\"],\n  \"max_length\": 500\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/generate-prompt",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "generate-prompt"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Prompts",
+			"item": [
+				{
+					"name": "Create Prompt",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Fantasy Character\",\n  \"type\": \"IMAGE\",\n  \"status\": \"ACTIVE\",\n  \"description\": \"Generate fantasy character images\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/prompts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "prompts"]
+						}
+					}
+				},
+				{
+					"name": "Get All Prompts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/prompts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "prompts"]
+						}
+					}
+				},
+				{
+					"name": "Get Prompt By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/prompts/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "prompts", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Prompt",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Fantasy Character Updated\",\n  \"type\": \"IMAGE\",\n  \"status\": \"ACTIVE\",\n  \"description\": \"Updated description\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/prompts/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "prompts", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Prompt",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/prompts/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "prompts", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Active Prompts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/prompts/active",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "prompts", "active"]
+						}
+					}
+				},
+				{
+					"name": "Get Prompts By Type",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/prompts/type/IMAGE",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "prompts", "type", "IMAGE"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Prompt Versions",
+			"item": [
+				{
+					"name": "Create Version",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_id\": 1,\n  \"version\": \"1.0.0\",\n  \"model\": \"SDXL\",\n  \"is_active\": true,\n  \"notes\": \"Initial version\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/versions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "versions"]
+						}
+					}
+				},
+				{
+					"name": "Get All Versions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/versions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "versions"]
+						}
+					}
+				},
+				{
+					"name": "Get Version By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/versions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "versions", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Versions By Prompt ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/versions/prompt/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "versions", "prompt", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Version",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"version\": \"1.0.1\",\n  \"model\": \"SDXL\",\n  \"is_active\": true,\n  \"notes\": \"Updated version\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/versions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "versions", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Version",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/versions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "versions", "1"]
+						}
+					}
+				},
+				{
+					"name": "Set Active Version",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/versions/prompt/1/active/2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "versions", "prompt", "1", "active", "2"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Prompt Blocks",
+			"item": [
+				{
+					"name": "Create Block",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_version_id\": 1,\n  \"type\": \"STYLE\",\n  \"content\": \"photorealistic, highly detailed\",\n  \"order\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/blocks",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blocks"]
+						}
+					}
+				},
+				{
+					"name": "Get All Blocks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blocks",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blocks"]
+						}
+					}
+				},
+				{
+					"name": "Get Block By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blocks/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blocks", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Blocks By Version ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blocks/version/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blocks", "version", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Block",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"STYLE\",\n  \"content\": \"photorealistic, ultra detailed, 8k\",\n  \"order\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/blocks/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blocks", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Block",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blocks/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blocks", "1"]
+						}
+					}
+				},
+				{
+					"name": "Reorder Blocks",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"block_ids\": [3, 1, 2]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/blocks/version/1/reorder",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blocks", "version", "1", "reorder"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tags",
+			"item": [
+				{
+					"name": "Create Tag",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_id\": 1,\n  \"tag\": \"fantasy\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/tags",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "tags"]
+						}
+					}
+				},
+				{
+					"name": "Get All Tags",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tags",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "tags"]
+						}
+					}
+				},
+				{
+					"name": "Get Tag By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tags/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "tags", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Tag",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_id\": 1,\n  \"tag\": \"sci-fi\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/tags/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "tags", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Tag",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tags/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "tags", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Constraints",
+			"item": [
+				{
+					"name": "Create Constraint",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_version_id\": 1,\n  \"type\": \"EXCLUDE\",\n  \"value\": \"violence, gore\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/constraints",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "constraints"]
+						}
+					}
+				},
+				{
+					"name": "Get All Constraints",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/constraints",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "constraints"]
+						}
+					}
+				},
+				{
+					"name": "Get Constraint By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/constraints/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "constraints", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Constraint",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"EXCLUDE\",\n  \"value\": \"violence, gore, nudity\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/constraints/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "constraints", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Constraint",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/constraints/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "constraints", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Settings",
+			"item": [
+				{
+					"name": "Create Setting",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_version_id\": 1,\n  \"aspect_ratio\": \"16:9\",\n  \"steps\": 50,\n  \"guidance\": 7.5,\n  \"seed\": \"12345\",\n  \"resolution\": \"1024x1024\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/settings",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "settings"]
+						}
+					}
+				},
+				{
+					"name": "Get All Settings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/settings",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "settings"]
+						}
+					}
+				},
+				{
+					"name": "Get Setting By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/settings/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "settings", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Setting",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"aspect_ratio\": \"16:9\",\n  \"steps\": 75,\n  \"guidance\": 8.0,\n  \"seed\": \"54321\",\n  \"resolution\": \"2048x2048\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/settings/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "settings", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Setting",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/settings/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "settings", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Outputs",
+			"item": [
+				{
+					"name": "Create Output",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_version_id\": 1,\n  \"output_url\": \"https://example.com/output.jpg\",\n  \"output_type\": \"IMAGE\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/outputs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "outputs"]
+						}
+					}
+				},
+				{
+					"name": "Get All Outputs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/outputs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "outputs"]
+						}
+					}
+				},
+				{
+					"name": "Get Output By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/outputs/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "outputs", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Output",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"output_url\": \"https://example.com/output-updated.jpg\",\n  \"output_type\": \"IMAGE\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/outputs/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "outputs", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Output",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/outputs/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "outputs", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Evaluations",
+			"item": [
+				{
+					"name": "Create Evaluation",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_output_id\": 1,\n  \"style_consistency\": 9,\n  \"detail_quality\": 8,\n  \"emotion_accuracy\": 7,\n  \"commercial_ready\": true,\n  \"notes\": \"Good quality output\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/evaluations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "evaluations"]
+						}
+					}
+				},
+				{
+					"name": "Get All Evaluations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/evaluations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "evaluations"]
+						}
+					}
+				},
+				{
+					"name": "Get Evaluation By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/evaluations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "evaluations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Average Scores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/evaluations/output/1/scores",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "evaluations", "output", "1", "scores"]
+						}
+					}
+				},
+				{
+					"name": "Update Evaluation",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"style_consistency\": 10,\n  \"detail_quality\": 9,\n  \"emotion_accuracy\": 8,\n  \"commercial_ready\": true,\n  \"notes\": \"Excellent quality\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/evaluations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "evaluations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Evaluation",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/evaluations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "evaluations", "1"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
