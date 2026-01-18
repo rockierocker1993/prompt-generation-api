@@ -11,7 +11,8 @@ type PromptTag struct {
 	CreatedAt time.Time      `json:"created_at"`
 	UpdatedAt time.Time      `json:"updated_at"`
 	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`
-	PromptId  uint           `json:"prompt_id"`
+	PromptId  uint           `gorm:"constraint:OnUpdate:CASCADE,OnDelete:CASCADE;" json:"prompt_id"`
+	Prompt    *Prompt        `gorm:"foreignKey:PromptId" json:"-"`
 	Tag       string         `json:"tag"`
 }
 

@@ -11,7 +11,8 @@ type PromptEvaluation struct {
 	CreatedAt        time.Time      `json:"created_at"`
 	UpdatedAt        time.Time      `json:"updated_at"`
 	DeletedAt        gorm.DeletedAt `gorm:"index" json:"-"`
-	PromptOutputId   uint           `json:"prompt_output_id"`
+	PromptOutputId   uint           `gorm:"constraint:OnUpdate:CASCADE,OnDelete:CASCADE;" json:"prompt_output_id"`
+	PromptOutput     *PromptOutput  `gorm:"foreignKey:PromptOutputId" json:"-"`
 	StyleConsistency int            `json:"style_consistency"`
 	DetailQuality    int            `json:"detail_quality"`
 	EmotionAccuracy  int            `json:"emotion_accuracy"`

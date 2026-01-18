@@ -11,7 +11,8 @@ type GeneralSetting struct {
 	CreatedAt       time.Time      `json:"created_at"`
 	UpdatedAt       time.Time      `json:"updated_at"`
 	DeletedAt       gorm.DeletedAt `gorm:"index" json:"-"`
-	PromptVersionId uint           `json:"prompt_version_id"`
+	PromptVersionId uint           `gorm:"constraint:OnUpdate:CASCADE,OnDelete:CASCADE;" json:"prompt_version_id"`
+	PromptVersion   *PromptVersion `gorm:"foreignKey:PromptVersionId" json:"-"`
 	AspectRatio     string         `json:"aspect_ratio"`
 	Steps           int            `json:"steps"`
 	Guidance        float64        `json:"guidance"`

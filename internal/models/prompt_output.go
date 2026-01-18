@@ -11,7 +11,8 @@ type PromptOutput struct {
 	CreatedAt       time.Time      `json:"created_at"`
 	UpdatedAt       time.Time      `json:"updated_at"`
 	DeletedAt       gorm.DeletedAt `gorm:"index" json:"-"`
-	PromptVersionId uint           `json:"prompt_version_id"`
+	PromptVersionId uint           `gorm:"constraint:OnUpdate:CASCADE,OnDelete:CASCADE;" json:"prompt_version_id"`
+	PromptVersion   *PromptVersion `gorm:"foreignKey:PromptVersionId" json:"-"`
 	OutputURL       string         `json:"output_url"`
 	OutputType      string         `json:"output_type"` // IMAGE / VIDEO
 }

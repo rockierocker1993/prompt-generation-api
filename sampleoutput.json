@@ -1,0 +1,38 @@
+{
+  "subject": "cute white bear",
+  "medium": "vector illustration, SVG style",
+  "style": ["kawaii", "sticker", "bold outline"],
+  "composition": {
+    "pose": "sitting",
+    "view": "front view",
+    "framing": "centered",
+    "proportion": "chibi"
+  },
+  "expression": {
+    "emotion": "happy",
+    "facialDetail": "smiling"
+  },
+  "color": {
+    "palette": "pastel",
+    "dominant": ["white", "pink"]
+  },
+  "lighting": {
+    "type": "flat",
+    "shadow": "none"
+  },
+  "background": {
+    "type": "transparent"
+  },
+  "quality": {
+    "resolution": "4k",
+    "detailLevel": "high"
+  },
+  "constraints": {
+    "exclude": ["text", "watermark", "realistic"]
+  },
+  "generation": {
+    "aspectRatio": "1:1",
+    "steps": 40,
+    "guidance": 8
+  }
+}
